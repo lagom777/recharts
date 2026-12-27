@@ -245,6 +245,31 @@ describe('<Funnel />', () => {
     });
   });
 
+  it('should center a funnel that has a custom width', () => {
+    const offset = { left: 10, top: 20, width: 400, height: 300, right: 10, bottom: 10, brushBottom: 0 };
+
+    const trapezoids = computeFunnelTrapezoids({
+      dataKey: 'value',
+      nameKey: 'name',
+      displayedData: [
+        { value: 100, name: 'A' },
+        { value: 50, name: 'B' },
+      ],
+      tooltipType: undefined,
+      lastShapeType: 'triangle',
+      reversed: false,
+      offset,
+      customWidth: '50%',
+      graphicalItemId: 'test-funnel',
+    });
+
+    // the plot area is 400 wide and the funnel is 200, so 100 stays free on each side
+    expect(trapezoids.map(({ x, upperWidth }) => ({ x, upperWidth }))).toEqual([
+      { x: 110, upperWidth: 200 },
+      { x: 160, upperWidth: 100 },
+    ]);
+  });
+
   it('should give the stage above a null value a lowerWidth of 0', () => {
     const offset = { left: 10, top: 20, width: 400, height: 300, right: 10, bottom: 10, brushBottom: 0 };
 
