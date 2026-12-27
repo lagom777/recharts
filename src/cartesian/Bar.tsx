@@ -1561,6 +1561,7 @@ export function computeBarRectangles({
        * BarStack clip-paths use originalDataIndex, so sparse filtered arrays remain index-stable.
        * Bars with a custom shape are not filtered out: the custom renderer may still draw something
        * visible at zero-dimension positions (e.g. horizontal lines in a BoxPlot).
+       * The same goes for bars with a background, which is as tall or wide as the plot area.
        */
       if (
         x == null ||
@@ -1676,7 +1677,7 @@ function BarFn(propsWithFillObject: Props) {
             minPointSize={props.minPointSize}
             maxBarSize={props.maxBarSize}
             isPanorama={isPanorama}
-            hasCustomShape={props.shape != null && props.shape !== defaultBarShape}
+            hasCustomShape={(props.shape != null && props.shape !== defaultBarShape) || Boolean(props.background)}
             strokeWidth={themedProps.strokeWidth ?? props.strokeWidth}
           />
           <ZIndexLayer zIndex={props.zIndex}>

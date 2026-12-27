@@ -6,7 +6,7 @@ import { rechartsTestRender } from '../helper/createSelectorTestCase';
 import { assertNotNull } from '../helper/assertNotNull';
 
 const sparseData = [
-  { category: 'A', value: 0 },
+  { category: 'A', value: null },
   { category: 'B', value: 10 },
 ];
 
