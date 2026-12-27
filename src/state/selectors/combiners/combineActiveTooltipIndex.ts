@@ -1,5 +1,6 @@
 import { TooltipIndex, TooltipInteractionState } from '../../tooltipSlice';
 import { ChartData } from '../../chartDataSlice';
+import { GraphicalItemSettings } from '../../graphicalItemsSlice';
 import { isWellBehavedNumber } from '../../../util/isWellBehavedNumber';
 import { DataKey, CategoricalDomain, NumberDomain } from '../../../util/types';
 import { getValueByDataKey } from '../../../util/ChartUtils';
@@ -57,6 +58,7 @@ export const combineActiveTooltipIndex = (
   chartData: ChartData,
   axisDataKey?: DataKey<unknown>,
   domain?: NumberDomain | CategoricalDomain,
+  graphicalItems?: ReadonlyArray<GraphicalItemSettings>,
 ): TooltipIndex | null => {
   const desiredIndex: TooltipIndex | undefined = tooltipInteraction?.index;
   if (desiredIndex == null) {
@@ -82,7 +84,12 @@ export const combineActiveTooltipIndex = (
 
   // now let's clamp the desiredIndex between the limits
   const clampedIndex = Math.max(lowerLimit, Math.min(indexAsNumber, upperLimit));
-  const entry = chartData[clampedIndex];
+  /*
+   * An item interaction has an index in the data of the hovered item. `chartData` has the data of all items,
+   * one after another, so the same index there can be a row of another item.
+   */
+  const itemData = graphicalItems?.find(item => item.id === tooltipInteraction?.graphicalItemId)?.data;
+  const entry = (itemData ?? chartData)[clampedIndex];
 
   if (entry == null) {
     return String(clampedIndex);

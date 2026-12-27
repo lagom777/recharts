@@ -2493,6 +2493,21 @@ describe('ScatterChart with allowDuplicateCategory=false', () => {
     expectTooltipPayload(container, '', ['stature : 100cm', 'weight : 200kg']);
   });
 
+  it('should show the tooltip of a point when another Scatter is out of the domain', () => {
+    const { container } = render(
+      <ScatterChart width={400} height={400}>
+        <XAxis type="number" dataKey="x" domain={[0, 50]} allowDataOverflow />
+        <YAxis type="number" dataKey="y" />
+        <Scatter data={[{ x: 100, y: 10 }]} isAnimationActive={false} />
+        <Scatter className="inside" data={[{ x: 20, y: 30 }]} isAnimationActive={false} />
+        <Tooltip />
+      </ScatterChart>,
+    );
+
+    showTooltip(container, `.inside ${scatterChartMouseHoverTooltipSelector}`);
+    expectTooltipPayload(container, '', ['x : 20', 'y : 30']);
+  });
+
   it('should render an empty chart with tick labels when ticks are provided and allowDataOverflow is set to true', () => {
     const { container } = render(
       <ScatterChart width={400} height={400} margin={{ top: 10, right: 20, bottom: 30, left: 40 }}>
