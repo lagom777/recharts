@@ -669,7 +669,7 @@ const getRealWidthHeight = (customWidth: number | string | undefined, offset: Ch
   return {
     realWidth,
     realHeight: height,
-    offsetX: left,
+    offsetX: left + (width - realWidth) / 2,
     offsetY: top,
   };
 };
