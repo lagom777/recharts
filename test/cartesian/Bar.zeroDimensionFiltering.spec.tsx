@@ -307,4 +307,20 @@ describe('Bar zero-dimension filtering', () => {
       expect(rect.height).toBe(0);
     });
   });
+
+  it('should draw the background of a bar with a zero value', () => {
+    const data = [
+      { category: 'A', value: 10 },
+      { category: 'B', value: 0 },
+    ];
+    const { container } = rechartsTestRender(
+      <BarChart width={300} height={200} data={data}>
+        <XAxis dataKey="category" />
+        <YAxis />
+        <Bar dataKey="value" background={{ fill: '#eee' }} isAnimationActive={false} />
+      </BarChart>,
+    );
+
+    expect(container.querySelectorAll('.recharts-bar-background-rectangle')).toHaveLength(data.length);
+  });
 });
