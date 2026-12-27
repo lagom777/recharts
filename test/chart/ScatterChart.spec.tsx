@@ -1123,6 +1123,20 @@ describe('ScatterChart of two dimension data', () => {
       assertActiveShapeInteractions(container);
     });
 
+    test('Highlights only the hovered point when several Scatters have activeShape', () => {
+      const { container } = render(
+        <ScatterChart width={400} height={400} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+          <XAxis dataKey="x" name="stature" unit="cm" />
+          <YAxis dataKey="y" name="weight" unit="kg" />
+          <Scatter name="A school" data={data} fill="#ff7300" activeShape={{ fill: 'red' }} />
+          <Scatter name="B school" data={data} fill="#387908" activeShape={{ fill: 'red' }} />
+          <Tooltip />
+        </ScatterChart>,
+      );
+
+      assertActiveShapeInteractions(container);
+    });
+
     test('Does not render customized active shape when activeShape set to be a falsy boolean', () => {
       const { container } = render(
         <ScatterChart width={400} height={400} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
