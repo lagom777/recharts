@@ -492,7 +492,13 @@ const selectTooltipInteractionState: (state: RechartsRootState) => TooltipIntera
 );
 
 export const selectActiveTooltipIndex: (state: RechartsRootState) => TooltipIndex | null = createSelector(
-  [selectTooltipInteractionState, selectTooltipDisplayedData, selectTooltipAxisDataKey, selectTooltipAxisDomain],
+  [
+    selectTooltipInteractionState,
+    selectTooltipDisplayedData,
+    selectTooltipAxisDataKey,
+    selectTooltipAxisDomain,
+    selectAllGraphicalItemsSettings,
+  ],
   combineActiveTooltipIndex,
 );
 
